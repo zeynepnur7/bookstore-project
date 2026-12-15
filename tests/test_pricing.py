@@ -1,5 +1,5 @@
 import pytest
-from bookstore.pricing import shipping_fee, discount_rate
+from bookstore.pricing import shipping_fee, discount_rate, order_total
 
 
 # ---P1 negative/zero subtotal for discount_rate and shipping_fee functions
@@ -46,7 +46,7 @@ def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
     assert discount_rate(subtotal, premium, coupon) == expected
 
 
-# ---- P5, P6, P7, P8 shipping fee decision table (full table, 8 rows) ----
+# ---- P5, P6, P7, P8: shipping fee decision table (full table, 8 rows) ----
 #parametrize tests
 @pytest.mark.parametrize("subtotal, premium, express ,expected",[
     (20000,True,True,0),
@@ -75,3 +75,16 @@ def test_shipping_fee_decision_table(subtotal, premium, express, expected):
 ])
 def test_shipping_fee_boundary_values(subtotal, premium, express, expected):
     assert shipping_fee(subtotal, premium, express) == expected
+
+
+# ---- P9, P10, P11: order total  ----
+#parametrize tests
+@pytest.mark.parametrize("subtotal, premium, coupon, express ,expected",[
+    (20000,False,False,False,20000),
+    (8000,True,False,False,7700),
+    (9999,True,False,False,9500),
+    (9999,False,True,False,10500),
+    (15000,True, False,False,12750),
+])
+def test_order_total_decision_table(subtotal, premium, coupon, express ,expected):
+    assert order_total(subtotal, premium, coupon, express) == expected

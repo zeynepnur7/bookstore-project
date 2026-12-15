@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-8.4.2, pluggy-1.7.0 -- /Users/zeynep/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zeynep/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 40 items
+
+tests/test_pricing.py::test_negative_subtotal_discount_rate PASSED       [  2%]
+tests/test_pricing.py::test_negative_subtotal_shipping_fee PASSED        [  5%]
+tests/test_pricing.py::test_zero_subtotal_discount_rate PASSED           [  7%]
+tests/test_pricing.py::test_zero_subtotal_shipping_fee PASSED            [ 10%]
+tests/test_pricing.py::test_discount_rate_decision_table[20000-True-True-15] PASSED [ 12%]
+tests/test_pricing.py::test_discount_rate_decision_table[20000-True-False-15] PASSED [ 15%]
+tests/test_pricing.py::test_discount_rate_decision_table[20000-False-True-5] PASSED [ 17%]
+tests/test_pricing.py::test_discount_rate_decision_table[20000-False-False-0] PASSED [ 20%]
+tests/test_pricing.py::test_discount_rate_decision_table[5000-True-True-10] PASSED [ 22%]
+tests/test_pricing.py::test_discount_rate_decision_table[5000-True-False-10] PASSED [ 25%]
+tests/test_pricing.py::test_discount_rate_decision_table[5000-False-True-5] PASSED [ 27%]
+tests/test_pricing.py::test_discount_rate_decision_table[5000-False-False-0] PASSED [ 30%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[9999-True-False-10] PASSED [ 32%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-False-15] FAILED [ 35%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[10001-True-False-15] PASSED [ 37%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[9999-True-True-10] PASSED [ 40%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-True-15] FAILED [ 42%]
+tests/test_pricing.py::test_discount_rate_bounadry_values[10001-True-True-15] PASSED [ 45%]
+tests/test_pricing.py::test_shipping_fee_decision_table[20000-True-True-0] PASSED [ 47%]
+tests/test_pricing.py::test_shipping_fee_decision_table[20000-True-False-0] PASSED [ 50%]
+tests/test_pricing.py::test_shipping_fee_decision_table[20000-False-True-0] PASSED [ 52%]
+tests/test_pricing.py::test_shipping_fee_decision_table[20000-False-False-0] PASSED [ 55%]
+tests/test_pricing.py::test_shipping_fee_decision_table[5000-True-True-500] PASSED [ 57%]
+tests/test_pricing.py::test_shipping_fee_decision_table[5000-True-False-500] PASSED [ 60%]
+tests/test_pricing.py::test_shipping_fee_decision_table[5000-False-True-1500] PASSED [ 62%]
+tests/test_pricing.py::test_shipping_fee_decision_table[5000-False-False-1000] PASSED [ 65%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[14999-False-False-1000] PASSED [ 67%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15000-False-False-0] PASSED [ 70%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15001-False-False-0] PASSED [ 72%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[14999-True-False-500] PASSED [ 75%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15000-True-False-0] PASSED [ 77%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15001-True-False-0] PASSED [ 80%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[14999-False-True-1500] PASSED [ 82%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15000-False-True-0] PASSED [ 85%]
+tests/test_pricing.py::test_shipping_fee_boundary_values[15001-False-True-0] PASSED [ 87%]
+tests/test_pricing.py::test_order_total_decision_table[20000-False-False-False-20000] PASSED [ 90%]
+tests/test_pricing.py::test_order_total_decision_table[8000-True-False-False-7700] PASSED [ 92%]
+tests/test_pricing.py::test_order_total_decision_table[9999-True-False-False-9500] PASSED [ 95%]
+tests/test_pricing.py::test_order_total_decision_table[9999-False-True-False-10500] PASSED [ 97%]
+tests/test_pricing.py::test_order_total_decision_table[15000-True-False-False-12750] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ test_discount_rate_bounadry_values[10000-True-False-15] ____________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon,expected",[
+        (9999,True,False,10),
+        (10000,True,False,15),
+        (10001,True,False,15),
+        (9999, True, True, 10),
+        (10000, True, True, 15),
+        (10001, True, True, 15),
+    ])
+    def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:46: AssertionError
+____________ test_discount_rate_bounadry_values[10000-True-True-15] ____________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon,expected",[
+        (9999,True,False,10),
+        (10000,True,False,15),
+        (10001,True,False,15),
+        (9999, True, True, 10),
+        (10000, True, True, 15),
+        (10001, True, True, 15),
+    ])
+    def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:46: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-False-15]
+FAILED tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-True-15]
+========================= 2 failed, 38 passed in 0.02s =========================

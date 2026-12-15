@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-8.4.2, pluggy-1.7.0 -- /Users/zeynep/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zeynep/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_orders.py::test_order_reduces_stock PASSED                    [ 25%]
+tests/test_orders.py::test_order_stores_calculated_total PASSED          [ 50%]
+tests/test_orders.py::test_order_status_is_placed PASSED                 [ 75%]
+tests/test_orders.py::test_order_exact_stock_is_allowed FAILED           [100%]
+
+=================================== FAILURES ===================================
+______________________ test_order_exact_stock_is_allowed _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x103c850f0>
+
+    def test_order_exact_stock_is_allowed(shop):
+>       shop.place('O1', 'A', 5, 2000)
+
+tests/test_orders.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x103c850f0>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 2000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_order_exact_stock_is_allowed - ValueError: ...
+========================= 1 failed, 3 passed in 0.02s ==========================

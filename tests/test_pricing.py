@@ -30,7 +30,7 @@ def test_zero_subtotal_shipping_fee():
     (5000,False,True,5),
     (5000,False,False,0),
 ])
-def test_discount_rate(subtotal, premium, coupon, expected):
+def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
     assert discount_rate(subtotal, premium, coupon) == expected
 
 #boundary values for discount rate
@@ -44,3 +44,34 @@ def test_discount_rate(subtotal, premium, coupon, expected):
 ])
 def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
     assert discount_rate(subtotal, premium, coupon) == expected
+
+
+# ---- P5, P6, P7, P8 shipping fee decision table (full table, 8 rows) ----
+#parametrize tests
+@pytest.mark.parametrize("subtotal, premium, express ,expected",[
+    (20000,True,True,0),
+    (20000,True,False,0),
+    (20000,False,True,0),
+    (20000,False,False,0),
+    (5000,True,True,500),
+    (5000,True,False,500),
+    (5000,False,True,1500),
+    (5000,False,False,1000),
+])
+def test_shipping_fee_decision_table(subtotal, premium, express, expected):
+    assert shipping_fee(subtotal, premium, express) == expected
+
+#boundary values for shipping fee
+@pytest.mark.parametrize("subtotal, premium, express,expected",[
+    (14999,False,False,1000),
+    (15000,False,False,0),
+    (15001,False,False,0),
+    (14999, True, False, 500),
+    (15000, True, False, 0),
+    (15001, True, False, 0),
+    (14999, False, True, 1500),
+    (15000, False, True, 0),
+    (15001, False, True, 0),
+])
+def test_shipping_fee_boundary_values(subtotal, premium, express, expected):
+    assert shipping_fee(subtotal, premium, express) == expected

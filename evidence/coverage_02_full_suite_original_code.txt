@@ -1,0 +1,101 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/zeynep/Desktop/bookstore_project
+plugins: cov-7.1.0
+collected 74 items
+
+tests/test_orders.py ...F.............F..............                    [ 43%]
+tests/test_pricing.py .............F..F.......................           [ 97%]
+tests/test_starter.py ..                                                 [100%]
+
+=================================== FAILURES ===================================
+______________________ test_order_exact_stock_is_allowed _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x101fb5810>
+
+    def test_order_exact_stock_is_allowed(shop):
+>       shop.place('O1', 'A', 5, 2000)
+
+tests/test_orders.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x101fb5810>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 2000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+____________________ test_cancel_shipped_order_raises_error ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x102185e90>
+
+    def test_cancel_shipped_order_raises_error(shop):
+        shop.place('O1', 'A', 2, 2000)
+        shop.ship('O1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:98: Failed
+___________ test_discount_rate_bounadry_values[10000-True-False-15] ____________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon,expected",[
+        (9999,True,False,10),
+        (10000,True,False,15),
+        (10001,True,False,15),
+        (9999, True, True, 10),
+        (10000, True, True, 15),
+        (10001, True, True, 15),
+    ])
+    def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:46: AssertionError
+____________ test_discount_rate_bounadry_values[10000-True-True-15] ____________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon,expected",[
+        (9999,True,False,10),
+        (10000,True,False,15),
+        (10001,True,False,15),
+        (9999, True, True, 10),
+        (10000, True, True, 15),
+        (10001, True, True, 15),
+    ])
+    def test_discount_rate_bounadry_values(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:46: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.0-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file coverage.xml
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_order_exact_stock_is_allowed - ValueError: ...
+FAILED tests/test_orders.py::test_cancel_shipped_order_raises_error - Failed:...
+FAILED tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-False-15]
+FAILED tests/test_pricing.py::test_discount_rate_bounadry_values[10000-True-True-15]
+========================= 4 failed, 70 passed in 0.06s =========================

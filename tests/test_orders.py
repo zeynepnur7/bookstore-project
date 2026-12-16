@@ -122,3 +122,64 @@ def test_ship_unknown_order_raises_error(shop):
 def test_cancel_unknown_order_raises_error(shop):
     with pytest.raises(KeyError):
         shop.cancel('X1')
+
+# test ordering a product with zero stock is rejected (O5)
+def test_order_zero_stock_product_raises_error(shop):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'B', 1, 2000)
+
+# test valid quantity boundaries are accepted (O3, O5)
+@pytest.mark.parametrize("quantity, expected_stock", [
+    (1, 4),
+    (4, 1),
+])
+def test_valid_quantity_boundaries(shop, quantity, expected_stock):
+    shop.place('O1', 'A', quantity, 2000)
+    assert shop.stock['A'] == expected_stock
+
+# test invalid transition SHIPPED + ship does not change state or stock (O17)
+def test_ship_shipped_order_keeps_state_and_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    with pytest.raises(ValueError):
+        shop.ship('O1')
+    assert shop.orders['O1']['status'] == 'SHIPPED'
+    assert shop.stock['A'] == 3
+
+# test invalid transition CANCELLED + ship does not change state or stock (O17)
+def test_ship_cancelled_order_keeps_state_and_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    with pytest.raises(ValueError):
+        shop.ship('O1')
+    assert shop.orders['O1']['status'] == 'CANCELLED'
+    assert shop.stock['A'] == 5
+
+# test unknown order ID does not change stock or orders (O18)
+def test_ship_unknown_order_keeps_state(shop):
+    with pytest.raises(KeyError):
+        shop.ship('X1')
+    assert shop.stock == {'A': 5, 'B': 0}
+    assert shop.orders == {}
+
+# test unknown order ID does not change stock or orders on cancel (O18)
+def test_cancel_unknown_order_keeps_state(shop):
+    with pytest.raises(KeyError):
+        shop.cancel('X1')
+    assert shop.stock == {'A': 5, 'B': 0}
+    assert shop.orders == {}
+
+# test premium flag is applied to stored total (O10, P2, P6)
+def test_order_total_with_premium_flag(shop):
+    shop.place('O1', 'A', 2, 2000, premium=True)
+    assert shop.orders['O1']['total'] == 4100
+
+# test coupon flag is applied to stored total (O10, P3, P8)
+def test_order_total_with_coupon_flag(shop):
+    shop.place('O1', 'A', 2, 2000, coupon=True)
+    assert shop.orders['O1']['total'] == 4800
+
+# test express flag is applied to stored total (O10, P7)
+def test_order_total_with_express_flag(shop):
+    shop.place('O1', 'A', 2, 2000, express=True)
+    assert shop.orders['O1']['total'] == 5500

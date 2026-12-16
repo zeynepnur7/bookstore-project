@@ -97,3 +97,28 @@ def test_cancel_shipped_order_raises_error(shop):
     shop.ship('O1')
     with pytest.raises(ValueError):
         shop.cancel('O1')
+
+# test shipping a CANCELLED order is rejected (O16)
+def test_ship_cancelled_order_raises_error(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    with pytest.raises(ValueError):
+        shop.ship('O1')
+
+# test cancelling a CANCELLED order is rejected and stock is restored only once (O14, O16, O17)
+def test_cancel_cancelled_order_raises_error_and_keeps_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    with pytest.raises(ValueError):
+        shop.cancel('O1')
+    assert shop.stock['A'] == 5
+
+# test shipping an unknown order ID is rejected (O18)
+def test_ship_unknown_order_raises_error(shop):
+    with pytest.raises(KeyError):
+        shop.ship('X1')
+
+# test cancelling an unknown order ID is rejected (O18)
+def test_cancel_unknown_order_raises_error(shop):
+    with pytest.raises(KeyError):
+        shop.cancel('X1')

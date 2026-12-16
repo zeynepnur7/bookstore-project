@@ -24,3 +24,76 @@ def test_order_status_is_placed(shop):
 def test_order_exact_stock_is_allowed(shop):
     shop.place('O1', 'A', 5, 2000)
     assert shop.stock['A'] == 0
+
+# test duplicate order ID is rejected (O1)
+def test_duplicate_order_id_raises_value_error(shop):
+    shop.place('O1', 'A', 1, 2000)
+    with pytest.raises(ValueError):
+        shop.place('O1', 'A', 1, 2000)
+
+# test unknown SKU is rejected (O2)
+def test_unknown_sku_raises_value_error(shop):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'Z', 1, 2000)
+
+# test non-positive quantity is rejected (O3)
+@pytest.mark.parametrize("quantity", [0, -1])
+def test_non_positive_quantity_raises_value_error(shop, quantity):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'A', quantity, 2000)
+
+# test non-positive unit price is rejected (O4)
+@pytest.mark.parametrize("unit_price", [0, -1])
+def test_non_positive_unit_price_raises_value_error(shop, unit_price):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'A', 1, unit_price)
+
+# test quantity above available stock is rejected (O5)
+def test_quantity_above_stock_raises_value_error(shop):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'A', 6, 2000)
+
+# test invalid order does not change stock or orders (O8)
+def test_rejected_order_does_not_change_state(shop):
+    with pytest.raises(ValueError):
+        shop.place('O1', 'A', 6, 2000)
+    assert shop.stock['A'] == 5
+    assert shop.orders == {}
+
+# test shipping a PLACED order changes status to SHIPPED (O13)
+def test_ship_placed_order_changes_status(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    assert shop.orders['O1']['status'] == 'SHIPPED'
+
+# test shipping does not change stock (O13)
+def test_ship_does_not_change_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    assert shop.stock['A'] == 3
+
+# test cancelling a PLACED order changes status to CANCELLED (O14)
+def test_cancel_placed_order_changes_status(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    assert shop.orders['O1']['status'] == 'CANCELLED'
+
+# test cancelling restores reserved stock (O14)
+def test_cancel_restores_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    assert shop.stock['A'] == 5
+
+# test shipping an already SHIPPED order is rejected (O16)
+def test_ship_shipped_order_raises_error(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    with pytest.raises(ValueError):
+        shop.ship('O1')
+
+# test cancelling a SHIPPED order is rejected (O16)
+def test_cancel_shipped_order_raises_error(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    with pytest.raises(ValueError):
+        shop.cancel('O1')

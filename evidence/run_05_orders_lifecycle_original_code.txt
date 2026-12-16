@@ -1,0 +1,68 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-8.4.2, pluggy-1.7.0 -- /Users/zeynep/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zeynep/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 18 items
+
+tests/test_orders.py::test_order_reduces_stock PASSED                    [  5%]
+tests/test_orders.py::test_order_stores_calculated_total PASSED          [ 11%]
+tests/test_orders.py::test_order_status_is_placed PASSED                 [ 16%]
+tests/test_orders.py::test_order_exact_stock_is_allowed FAILED           [ 22%]
+tests/test_orders.py::test_duplicate_order_id_raises_value_error PASSED  [ 27%]
+tests/test_orders.py::test_unknown_sku_raises_value_error PASSED         [ 33%]
+tests/test_orders.py::test_non_positive_quantity_raises_value_error[0] PASSED [ 38%]
+tests/test_orders.py::test_non_positive_quantity_raises_value_error[-1] PASSED [ 44%]
+tests/test_orders.py::test_non_positive_unit_price_raises_value_error[0] PASSED [ 50%]
+tests/test_orders.py::test_non_positive_unit_price_raises_value_error[-1] PASSED [ 55%]
+tests/test_orders.py::test_quantity_above_stock_raises_value_error PASSED [ 61%]
+tests/test_orders.py::test_rejected_order_does_not_change_state PASSED   [ 66%]
+tests/test_orders.py::test_ship_placed_order_changes_status PASSED       [ 72%]
+tests/test_orders.py::test_ship_does_not_change_stock PASSED             [ 77%]
+tests/test_orders.py::test_cancel_placed_order_changes_status PASSED     [ 83%]
+tests/test_orders.py::test_cancel_restores_stock PASSED                  [ 88%]
+tests/test_orders.py::test_ship_shipped_order_raises_error PASSED        [ 94%]
+tests/test_orders.py::test_cancel_shipped_order_raises_error FAILED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_order_exact_stock_is_allowed _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x10166d350>
+
+    def test_order_exact_stock_is_allowed(shop):
+>       shop.place('O1', 'A', 5, 2000)
+
+tests/test_orders.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x10166d350>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 2000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+____________________ test_cancel_shipped_order_raises_error ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x101566780>
+
+    def test_cancel_shipped_order_raises_error(shop):
+        shop.place('O1', 'A', 2, 2000)
+        shop.ship('O1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:98: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_order_exact_stock_is_allowed - ValueError: ...
+FAILED tests/test_orders.py::test_cancel_shipped_order_raises_error - Failed:...
+========================= 2 failed, 16 passed in 0.02s =========================

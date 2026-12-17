@@ -183,3 +183,8 @@ def test_order_total_with_coupon_flag(shop):
 def test_order_total_with_express_flag(shop):
     shop.place('O1', 'A', 2, 2000, express=True)
     assert shop.orders['O1']['total'] == 5500
+
+# test place returns the calculated total (O10)
+def test_place_returns_calculated_total(shop):
+    result = shop.place('O1', 'A', 2, 2000)
+    assert result == 5000

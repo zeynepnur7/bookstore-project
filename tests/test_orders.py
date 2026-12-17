@@ -188,3 +188,10 @@ def test_order_total_with_express_flag(shop):
 def test_place_returns_calculated_total(shop):
     result = shop.place('O1', 'A', 2, 2000)
     assert result == 5000
+
+# test the constructor does not modify the caller's stock dictionary (implementation property)
+def test_constructor_copies_initial_stock():
+    initial = {'A': 5}
+    shop = Bookstore(initial)
+    shop.place('O1', 'A', 2, 2000)
+    assert initial == {'A': 5}

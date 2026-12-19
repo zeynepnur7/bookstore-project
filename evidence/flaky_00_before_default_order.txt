@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-8.4.2, pluggy-1.7.0 -- /Users/zeynep/Desktop/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/zeynep/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 33%]
+flaky_demo/flaky_before.py::test_ship_order PASSED                       [ 66%]
+flaky_demo/flaky_before.py::test_stock_after_order PASSED                [100%]
+
+============================== 3 passed in 0.01s ===============================

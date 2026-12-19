@@ -1,0 +1,63 @@
+=== run 1 (SHUFFLE_SEED=1) ===
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 33%]
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 66%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [100%]
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+========================= 2 failed, 1 passed in 0.01s ==========================
+=== run 2 (SHUFFLE_SEED=2) ===
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 33%]
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 66%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [100%]
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+========================= 2 failed, 1 passed in 0.01s ==========================
+=== run 3 (SHUFFLE_SEED=3) ===
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 33%]
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 66%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [100%]
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+========================= 2 failed, 1 passed in 0.01s ==========================
+=== run 4 (SHUFFLE_SEED=4) ===
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 33%]
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 66%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [100%]
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+========================= 2 failed, 1 passed in 0.01s ==========================
+=== run 5 (SHUFFLE_SEED=5) ===
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 33%]
+flaky_demo/flaky_before.py::test_ship_order PASSED                       [ 66%]
+flaky_demo/flaky_before.py::test_stock_after_order PASSED                [100%]
+============================== 3 passed in 0.01s ===============================
+=== run 6 (SHUFFLE_SEED=6) ===
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 33%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 66%]
+flaky_demo/flaky_before.py::test_stock_after_order PASSED                [100%]
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+========================= 1 failed, 2 passed in 0.01s ==========================
+=== run 7 (SHUFFLE_SEED=7) ===
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 33%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 66%]
+flaky_demo/flaky_before.py::test_ship_order PASSED                       [100%]
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+========================= 1 failed, 2 passed in 0.01s ==========================
+=== run 8 (SHUFFLE_SEED=8) ===
+flaky_demo/flaky_before.py::test_stock_after_order FAILED                [ 33%]
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 66%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [100%]
+FAILED flaky_demo/flaky_before.py::test_stock_after_order - assert 5 == 3
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+========================= 2 failed, 1 passed in 0.01s ==========================
+=== run 9 (SHUFFLE_SEED=9) ===
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 33%]
+flaky_demo/flaky_before.py::test_stock_after_order PASSED                [ 66%]
+flaky_demo/flaky_before.py::test_ship_order PASSED                       [100%]
+============================== 3 passed in 0.01s ===============================
+=== run 10 (SHUFFLE_SEED=10) ===
+flaky_demo/flaky_before.py::test_ship_order FAILED                       [ 33%]
+flaky_demo/flaky_before.py::test_place_order PASSED                      [ 66%]
+flaky_demo/flaky_before.py::test_stock_after_order PASSED                [100%]
+FAILED flaky_demo/flaky_before.py::test_ship_order - KeyError: 'O1'
+========================= 1 failed, 2 passed in 0.01s ==========================

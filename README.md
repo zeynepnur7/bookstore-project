@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 python -m pytest -v
 ```
 
-Expected result with the corrected application: **76 passed** (2 starter tests, 40 pricing tests, 34 order tests).
+Expected result with the corrected application: **82 passed** (2 starter tests, 40 pricing tests, 40 order tests).
 
 Coverage (statement and branch):
 
@@ -69,8 +69,11 @@ The failing tests are the four listed in `evidence/run_08_full_suite_original_co
 |---|---|
 | `evidence/run_01_*` to `run_08_*` | Test runs on the original implementation, as the tests were developed |
 | `evidence/run_09_*` to `run_11_*` | Test runs after each defect correction |
+| `evidence/run_12_*` | Full final suite (82 tests), including the tests that close the O8 and O17 gaps |
 | `evidence/coverage_01_starter_only.*` | Coverage with the starter tests only |
 | `evidence/coverage_02_full_suite_original_code.*` | Coverage with the expanded suite on the original implementation |
+| `evidence/coverage_03_*` | Coverage of the corrected code with 76 tests |
+| `evidence/coverage_04_*` | Coverage of the final suite (82 tests) on the corrected code |
 | `evidence/mutation_log.md` | Mutation experiment: table, scores, analysis and reproduction steps |
 | `evidence/flaky_00_*` to `flaky_02_*` | Flaky-test demonstration: default order, 10 shuffled runs before and 10 after the repair |
 | `evidence/ci_01_*` to `ci_04_*` | CI screenshots: green run, deliberate fault detected, fixed run, coverage artifact |

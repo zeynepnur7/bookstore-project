@@ -13,6 +13,7 @@
 | Expanded suite, round 2 | 74 tests plus 2 tests added during round 2 (76 tests, current `main`) |
 
 The code in `bookstore/` is identical in the tag `baseline-corrected` and in the current `main`. Only `tests/` changed after the tag. All line numbers below refer to this code.
+After the mutation experiment, six tests were added to close traceability gaps for requirements O8 and O17 (82 tests in total). These tests only add checks and do not change `bookstore/`. A mutant that was killed by a test of the 76-test suite is still killed by the 82-test suite, because that test is still part of it, so the scores in section 5 do not change. The mutants were not run again against the 82-test suite.
 
 ## 2. Method
 

@@ -195,3 +195,35 @@ def test_constructor_copies_initial_stock():
     shop = Bookstore(initial)
     shop.place('O1', 'A', 2, 2000)
     assert initial == {'A': 5}
+
+# test every kind of invalid order leaves stock and orders unchanged (O8)
+@pytest.mark.parametrize("order_id, sku, quantity, unit_price", [
+    ('O1', 'A', 1, 2000),   # duplicate order ID
+    ('O2', 'Z', 1, 2000),   # unknown SKU
+    ('O2', 'A', 0, 2000),   # zero quantity
+    ('O2', 'A', 1, 0),      # zero unit price
+])
+def test_invalid_order_does_not_change_state(shop, order_id, sku, quantity, unit_price):
+    shop.place('O1', 'A', 1, 2000)       # one valid order first
+    with pytest.raises(ValueError):
+        shop.place(order_id, sku, quantity, unit_price)
+    assert shop.stock == {'A': 4, 'B': 0}
+    assert list(shop.orders) == ['O1']
+
+# test invalid transition SHIPPED + cancel does not change state or stock (O17)
+def test_cancel_shipped_order_keeps_state_and_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.ship('O1')
+    with pytest.raises(ValueError):
+        shop.cancel('O1')
+    assert shop.orders['O1']['status'] == 'SHIPPED'
+    assert shop.stock['A'] == 3
+
+# test invalid transition CANCELLED + cancel does not change state or stock (O17)
+def test_cancel_cancelled_order_keeps_state_and_stock(shop):
+    shop.place('O1', 'A', 2, 2000)
+    shop.cancel('O1')
+    with pytest.raises(ValueError):
+        shop.cancel('O1')
+    assert shop.orders['O1']['status'] == 'CANCELLED'
+    assert shop.stock['A'] == 5

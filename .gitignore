@@ -5,3 +5,4 @@ coverage.xml
 htmlcov/
 .venv/
 .idea/
+.DS_Store
